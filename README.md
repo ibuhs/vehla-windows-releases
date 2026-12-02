@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>Press Alt+Space, type, and press Enter.</strong><br>
-  A fast, keyboard-first launcher with clipboard history, snippets, notes, AI, and window tools.
+  A fast, keyboard-first launcher with clipboard history, snippets, notes, AI, screenshots, dictation, and window tools.
 </p>
 
 <p align="center">
@@ -35,54 +35,47 @@ Not sure which one you need? Open **Settings → System → About** and look at
 **Requirements:** Windows 10 version 2004 or newer, or Windows 11. No
 administrator rights needed.
 
-## Installing: Windows will warn you, and that's expected
+## Installing
 
-During the beta, Vehla isn't **code-signed** yet. Signing is a paid certificate
-that tells Windows who published an app. Without it, Windows and your browser
-don't recognize Vehla and show warnings. The warnings don't mean anything is
-wrong with the file. Signed builds are planned before the public launch.
+Vehla is **code-signed** by **Kaila Consulting Inc**, the company behind Kaila
+Labs. The signature tells Windows who published the app and that the file
+hasn't been changed since.
 
-**1. If your browser blocks the download**
+**1. Run the installer**
 
-- **Edge:** "Vehla-Setup-x64.exe isn't commonly downloaded." Hover over the
-  download, click **⋯** and choose **Keep**. Then click **Show more** and
-  choose **Keep anyway**.
-- **Chrome:** click **Keep** (or **Download unverified file**) in the downloads
-  list.
+Open the file you downloaded. Setup takes a few seconds and doesn't ask for an
+administrator password. Vehla installs for your Windows account only, then
+opens a short welcome guide.
 
-**2. When Windows shows "Windows protected your PC"**
+**2. If Windows or your browser still shows a warning**
 
-This is Microsoft Defender SmartScreen. Click **More info**, check that the app
-is `Vehla-Setup-x64.exe` (or `-arm64.exe`), then click **Run anyway**.
+Vehla's certificate is new, and Windows builds trust in a publisher as more
+people install its apps. Until then you may still see a warning.
 
-**3. Finish setup**
+- **"Windows protected your PC":** click **More info**, check that the
+  publisher is **Kaila Consulting Inc**, then click **Run anyway**.
+- **Edge, "isn't commonly downloaded":** hover over the download, click **⋯**
+  and choose **Keep**.
+- **Chrome:** click **Keep** in the downloads list.
 
-The installer takes a few seconds and doesn't ask for an administrator
-password. Vehla installs for your Windows account only, then opens a short
-welcome guide.
-
-> [!NOTE]
-> **Smart App Control:** on some Windows 11 PCs, Smart App Control blocks
-> unsigned apps entirely, with no "Run anyway" button. If that happens, wait
-> for a signed build or contact us. Turning off Smart App Control changes
-> security settings for your whole PC, so we don't recommend it just for Vehla.
+If a warning says the publisher is **unknown**, or names anyone else, don't
+run the file. Download it again from this page.
 
 <details>
 <summary><strong>Optional: check that your download is genuine</strong></summary>
 
 <br>
 
-Every installer's SHA-256 fingerprint is published in Vehla's update file at
-<https://vehla.s3.us-east-2.amazonaws.com/windows/update.json>. In PowerShell,
+Right-click the installer, choose **Properties**, and open the **Digital
+Signatures** tab. It should list **Kaila Consulting Inc**. Or, in PowerShell,
 run:
 
 ```powershell
-Get-FileHash "$env:USERPROFILE\Downloads\Vehla-Setup-x64.exe" -Algorithm SHA256
+Get-AuthenticodeSignature "$env:USERPROFILE\Downloads\Vehla-Setup-x64.exe" | Format-List Status, SignerCertificate
 ```
 
-The hash it prints should match the `sha256` value for your installer
-(ignoring upper and lower case). Vehla runs this same check on every
-automatic update before installing it.
+The status should be `Valid`. Vehla checks the same signature, and the file's
+SHA-256 fingerprint, on every automatic update before installing it.
 
 </details>
 
@@ -105,15 +98,30 @@ Quit.
 ### Things to try
 
 - **Launch anything:** type part of an app, file, or folder name.
-- **Clipboard history:** type `clip`. Pin favorites, or filter with `clip images`, `clip links`, or `clip text`.
+- **Clipboard history:** type `clip`. Pin favorites, or filter with `clip images`, `clip links`, or `clip text`. It keeps copied files too, and can leave out passwords and card numbers.
 - **Snippets:** type `/` to browse them, or set a trigger like `;date` that expands in any app.
 - **Notes and Scratchpad:** `notes` for quick notes. In `scratchpad`, every line is calculated.
-- **Kanban:** `kanban` opens your boards, and `todo buy milk` adds a card.
-- **Calculator and conversions:** `2 * (3 + 4)`, `10 km to mi`, `#ff8800`.
+- **Kanban, Diagrams, and Mind Map:** `kanban` opens your boards, `diagram` a flowchart editor, and `mindmap` a map of connected ideas.
+- **Calculator and conversions:** `2 * (3 + 4)`, `10 km to mi`, `100 usd to eur`, `#ff8800`.
 - **Timers:** `timer 10m tea`, `remind me in 20 min to stretch`, `pomodoro`.
-- **Windows:** `left half`, `maximize`, `save layout work`, then `layout work` to restore it.
-- **System:** `volume 40`, `keep awake 2h`, `wifi off`, `emoji fire`.
+- **Windows:** `left half`, `maximize`, `save layout work`, then `layout work` to restore it. The Snap Wheel arranges your other windows around the one you snap.
+- **System:** `volume 40`, `keep awake 2h`, `wifi off`, `audio output`, `emoji fire`.
+- **Browser bookmarks and history:** `bm` or `hist` and a few words.
+- **Your own commands:** make a keyword that opens a link or runs a command in **Settings → Workflows**, and open folders with a dot, such as `.downloads`.
+- **GIFs:** `gif party` in the palette, or `;party` wherever you're typing. It needs a free GIPHY key.
 - **Mac-style shortcuts:** turn on *Alt for common Ctrl shortcuts* in Settings, and Alt+C, Alt+V, Alt+Z, Alt+T, Alt+W, and more work like Command on a Mac.
+
+### More tools, each with its own page in Settings
+
+- **Capto:** screenshots, scrolling captures, screen and GIF recording, an annotation editor, and text recognition. Type `capto`.
+- **Flow:** dictate into any app. Speech is recognized on your PC.
+- **Hyperkey:** turn Caps Lock into a modifier key and give every key a command, app, file, or folder.
+- **Hot Corners:** rest the pointer in a corner of the screen to run a command.
+- **See Through:** hold a shortcut to see behind the window in front.
+- **Focus Curtain:** dims everything except the window you're working in.
+- **Zoom & Draw:** freeze the screen, zoom in, and draw on it while you present.
+- **Triggers:** run a command when an app opens, a display is connected, or at a time of day.
+- **Teleprompter, Presentation Mode, Break Reminders, Background Sounds, and Clack** (mechanical keyboard sounds as you type).
 
 ### AI
 
@@ -133,14 +141,21 @@ history stay put. You can also check any time from the tray menu or
 
 ## Your privacy
 
-- **On your PC:** clipboard history, notes, snippets, boards, and the file
-  index are stored only in `%LOCALAPPDATA%\Vehla`.
+- **On your PC:** clipboard history, notes, snippets, boards, captures, and
+  the file index are stored only in `%LOCALAPPDATA%\Vehla`.
 - **API keys:** encrypted with your Windows account (DPAPI) and never leave
   your PC, except to reach the provider you chose.
 - **AI requests:** only what you ask goes to the provider you picked. With
   Ollama or LM Studio, nothing leaves your PC.
-- **Updates:** Vehla downloads a small update file from Amazon S3 and the
-  installers from GitHub.
+- **Dictation:** Flow recognizes speech on your PC. Nothing you say leaves it.
+- **Browser bookmarks and history:** read from the browsers on your PC when
+  you search them, and never sent anywhere.
+- **Lookups you ask for:** currency rates come from open.er-api.com, `define`
+  sends the word to dictionaryapi.dev, and GIF searches go to GIPHY with your
+  own key.
+- **Downloads:** Vehla downloads a small update file from Amazon S3 and the
+  installers from GitHub. Speech models, sound packs, and the diagram editor
+  are downloaded when you first ask for them.
 - **No tracking:** Vehla has no analytics, telemetry, or ads.
 
 ## Uninstall
